@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Invite page shared by text with friends. Kept out of search results so the free-month code mostly stays with the people Kenny invites. -->
+  <meta name="robots" content="noindex" />
+  <title>VLAD: your AI personal trainer</title>
+  <link rel="icon" href="../assets/vlad-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f3460;
+      --blue: #0a7ea4;
+      --ice: #b5d4f4;
+      --white: #ffffff;
+      --bg: #f7f9fc;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: #1e293b; }
+
+    nav {
+      background: var(--navy);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px; font-weight: 900; color: var(--white); letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--blue); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a4a7a 100%);
+      color: var(--white);
+      padding: 56px 24px 52px;
+      text-align: center;
+    }
+    .hero img { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 20px; }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(38px, 8vw, 64px);
+      font-weight: 900; line-height: 1.0; margin-bottom: 16px; letter-spacing: -1px;
+    }
+    .hero p {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: var(--ice); max-width: 520px; margin: 0 auto 28px; line-height: 1.6;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--blue); color: var(--white);
+      font-size: 16px; font-weight: 700;
+      padding: 14px 28px; border-radius: 12px; text-decoration: none;
+    }
+    .btn:hover { background: #086a8a; }
+    .hero .btn { background: var(--white); color: var(--navy); }
+    .hero-note { font-size: 13px; color: var(--ice); opacity: 0.8; margin-top: 12px; }
+
+    .section { max-width: 680px; margin: 0 auto; padding: 48px 24px; }
+    .label {
+      font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(28px, 5vw, 40px); font-weight: 800; color: var(--navy); margin-bottom: 16px;
+    }
+    .section p { font-size: 16px; line-height: 1.7; color: #334155; margin-bottom: 14px; }
+    .story { background: var(--white); }
+    .story p.sign { font-weight: 600; color: var(--navy); }
+
+    .features { display: grid; gap: 14px; }
+    .feature {
+      background: var(--white); border: 2px solid var(--border); border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .feature h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .feature p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0; }
+
+    .offer { background: var(--white); }
+    .code-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 2px dashed var(--blue); border-radius: 14px;
+      padding: 16px 20px; margin: 8px 0 24px;
+    }
+    .code {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 34px; font-weight: 900; color: var(--navy); letter-spacing: 2px;
+    }
+    .copy-btn {
+      background: var(--navy); color: var(--white); border: none; cursor: pointer;
+      font: 700 14px 'Inter', sans-serif; padding: 10px 18px; border-radius: 10px;
+    }
+    .steps { list-style: none; counter-reset: step; margin-bottom: 24px; }
+    .steps li {
+      counter-increment: step; position: relative;
+      padding-left: 46px; margin-bottom: 16px; font-size: 16px; line-height: 1.55; color: #334155;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: -2px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--navy); color: var(--white);
+      font-size: 14px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps a { color: var(--blue); font-weight: 600; }
+    .price {
+      background: var(--bg); border-radius: 12px; padding: 16px 18px;
+      font-size: 15px; line-height: 1.6; color: #334155; margin-bottom: 20px;
+    }
+    .section p.terms { font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .terms a { color: var(--muted); }
+
+    footer {
+      background: var(--navy); color: rgba(181,212,244,0.7);
+      text-align: center; padding: 28px 24px; font-size: 13px; line-height: 1.8;
+    }
+    footer a { color: var(--ice); }
+  </style>
+</head>
+<body>
+
+<nav><a class="nav-logo" href="../index.html">VLAD<span>.</span></a></nav>
+
+<header class="hero">
+  <img src="../assets/vlad-icon.png" alt="VLAD app icon" />
+  <h1>Your AI personal trainer.</h1>
+  <p>Track every lift, follow a plan built in phases, and talk to VLAD about how your training is really going.</p>
+  <a class="btn" href="#free-month">Get a free month</a>
+  <div class="hero-note">iPhone only</div>
+</header>
+
+<div class="story">
+  <section class="section">
+    <div class="label">Why I built it</div>
+    <h2>I'd hit a plateau.</h2>
+    <p>I was working out every week but had stopped seeing growth.</p>
+    <p>VLAD laid out a plan in phases and keeps track of when it's time to switch. What I love most is that I can talk to him about what I'm experiencing and what to do to keep moving toward my goals. I'm growing again.</p>
+    <p>I'd love for you to try it and tell me honestly what's good and what isn't.</p>
+    <p class="sign">Kenny, founder</p>
+  </section>
+</div>
+
+<section class="section">
+  <div class="label">What's inside</div>
+  <h2>What VLAD does</h2>
+  <div class="features">
+    <div class="feature">
+      <h3>Talk to VLAD</h3>
+      <p>Chat about your goals, how a session felt or what's getting in the way, and get a straight answer.</p>
+    </div>
+    <div class="feature">
+      <h3>Plans built in phases</h3>
+      <p>VLAD builds a plan around your goals and schedule, and keeps track of when to move to the next phase.</p>
+    </div>
+    <div class="feature">
+      <h3>Track every lift</h3>
+      <p>Log sets, reps and weight in a couple of taps, see your records and history, and save workouts to Apple Health.</p>
+    </div>
+  </div>
+</section>
+
+<div class="offer" id="free-month">
+  <section class="section">
+    <div class="label">For friends</div>
+    <h2>Your free month of VLAD Pro</h2>
+    <div class="code-box">
+      <span class="code" id="code">VLADFREE</span>
+      <button class="copy-btn" id="copy" type="button">Copy</button>
+    </div>
+    <ol class="steps">
+      <li>Download <a href="https://apps.apple.com/app/id6779743755" target="_blank" rel="noopener">VLAD from the App Store</a>.</li>
+      <li>Open VLAD and tap <strong>Profile</strong>, then <strong>Unlock Pro</strong>, then <strong>Redeem Offer Code</strong>.</li>
+      <li>Enter <strong>VLADFREE</strong> and confirm with Apple.</li>
+    </ol>
+    <a class="btn" href="https://apps.apple.com/app/id6779743755" target="_blank" rel="noopener">Download on the App Store</a>
+
+    <div class="price" style="margin-top:28px;">
+      <strong>After the free month, VLAD Pro is $79/year</strong> (US price; local prices apply elsewhere) unless you cancel. To cancel, go to <strong>Settings → your name → Subscriptions</strong> at least a day before it renews.
+    </div>
+
+    <p class="terms">
+      Offer ends April 29, 2027, or while supplies last. Redeemable in all App Store countries and regions where VLAD is available. Requires an Apple Account, subject to prior acceptance of the license and usage terms. Codes are not for resale and have no cash value. Full terms apply; see <a href="https://www.apple.com/legal/internet-services/itunes/ww" target="_blank" rel="noopener">https://www.apple.com/legal/internet-services/itunes/ww</a>. Offer and app provided by Forgefit Technologies LLC.
+    </p>
+  </section>
+</div>
+
+<footer>
+  <strong>Forgefit Technologies LLC</strong><br />
+  <a href="mailto:hello@forgefit.tech">hello@forgefit.tech</a> &nbsp;·&nbsp; <a href="../privacy.html">Privacy</a>
+</footer>
+
+<script>
+  // Copy the code so it can be pasted into Apple's redeem sheet.
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this;
+    navigator.clipboard.writeText('VLADFREE').then(function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+    });
+  });
+</script>
+
+</body>
+</html>
