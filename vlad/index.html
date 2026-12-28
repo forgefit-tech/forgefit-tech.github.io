@@ -75,6 +75,19 @@
     .section p { font-size: 16px; line-height: 1.7; color: #334155; margin-bottom: 14px; }
     .story { background: var(--white); }
     .story p.sign { font-weight: 600; color: var(--navy); }
+    .story-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px; font-weight: 800; color: var(--navy); margin: 28px 0 12px;
+    }
+    .quote {
+      border-left: 4px solid var(--blue); background: var(--bg);
+      border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 8px 0 24px;
+    }
+    .section .quote p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 6px;
+    }
+    .quote cite { font-style: normal; font-size: 14px; color: var(--muted); line-height: 1.5; }
 
     .features { display: grid; gap: 14px; }
     .feature {
@@ -133,7 +146,7 @@
 <header class="hero">
   <img src="../assets/vlad-icon.png" alt="VLAD app icon" />
   <h1>Your AI personal trainer.</h1>
-  <p>Track every lift, follow a plan built in phases, and talk to VLAD about how your training is really going.</p>
+  <p>Custom workouts built for your goals, every lift tracked, and a trainer you can talk to about how it's really going.</p>
   <a class="btn" href="#free-month">Get a free month</a>
   <div class="hero-note">iPhone only</div>
 </header>
@@ -141,9 +154,15 @@
 <div class="story">
   <section class="section">
     <div class="label">Why I built it</div>
-    <h2>I'd hit a plateau.</h2>
-    <p>I was working out every week but had stopped seeing growth.</p>
-    <p>VLAD laid out a plan in phases and helps me keep track of when it's time to switch. What I love most is that I can talk to him about what I'm experiencing and what to do to keep moving toward my goals. I'm growing again.</p>
+    <h2>I built the app I couldn't find.</h2>
+    <p>I wanted to track my workouts so I'd know exactly what to do every time I trained. But other apps didn't have the workouts I wanted, and adding custom workouts from my trainer was painful. I just wanted an easy way to put in the workouts I needed.</p>
+    <p>Then I had an idea: what if an AI trainer could suggest good custom workouts and build them right into the app? That's where VLAD was born.</p>
+    <h3 class="story-sub">Then it got me past a plateau.</h3>
+    <p>I'd been working out every week but had stopped seeing growth. VLAD laid out a plan in phases and helps me keep track of when it's time to switch. What I love most is that I can talk to him about what I'm experiencing and what to do to keep moving toward my goals. I'm growing again.</p>
+    <blockquote class="quote">
+      <p>&ldquo;Wow, this is amazing!&rdquo;</p>
+      <cite>My son Christian, after telling VLAD what he was trying to accomplish and seeing the workouts it suggested</cite>
+    </blockquote>
     <p>I'd love for you to try it and tell me honestly what's good and what isn't.</p>
     <p class="sign">Kenny, founder of VLAD</p>
   </section>
